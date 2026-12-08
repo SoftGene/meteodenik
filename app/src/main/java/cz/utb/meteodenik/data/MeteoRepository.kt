@@ -1,9 +1,12 @@
 package cz.utb.meteodenik.data
 
-import cz.utb.meteodenik.model.MeteoZaznam
+import cz.utb.meteodenik.model.MestoSPocasim
 import cz.utb.meteodenik.model.NalezeneMesto
+import kotlinx.coroutines.flow.Flow
 
 interface MeteoRepository {
-    suspend fun nactiPocasi(sirka: Double, delka: Double): VysledekSite<MeteoZaznam>
+    val mestaSPocasi: Flow<List<MestoSPocasim>>
+    suspend fun obnovVsechnaPocasi(): VysledekSite<Unit>
     suspend fun hledejMesta(dotaz: String): VysledekSite<List<NalezeneMesto>>
+    suspend fun pridejMesto(nalezene: NalezeneMesto)
 }

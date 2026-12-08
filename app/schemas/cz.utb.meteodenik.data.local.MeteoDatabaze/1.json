@@ -1,0 +1,127 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "26ba46c422aa381fd824bba0c6c08f22",
+    "entities": [
+      {
+        "tableName": "mesta",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `nazev` TEXT NOT NULL, `sirka` REAL NOT NULL, `delka` REAL NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nazev",
+            "columnName": "nazev",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sirka",
+            "columnName": "sirka",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "delka",
+            "columnName": "delka",
+            "affinity": "REAL",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "zaznamy",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `mestoId` INTEGER NOT NULL, `teplotaC` REAL NOT NULL, `vlhkostProcent` INTEGER NOT NULL, `rychlostVetruKmh` REAL NOT NULL, `stav` TEXT NOT NULL, `casMs` INTEGER NOT NULL, FOREIGN KEY(`mestoId`) REFERENCES `mesta`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mestoId",
+            "columnName": "mestoId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "teplotaC",
+            "columnName": "teplotaC",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "vlhkostProcent",
+            "columnName": "vlhkostProcent",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rychlostVetruKmh",
+            "columnName": "rychlostVetruKmh",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stav",
+            "columnName": "stav",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "casMs",
+            "columnName": "casMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_zaznamy_mestoId",
+            "unique": false,
+            "columnNames": [
+              "mestoId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_zaznamy_mestoId` ON `${TABLE_NAME}` (`mestoId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "mesta",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "mestoId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '26ba46c422aa381fd824bba0c6c08f22')"
+    ]
+  }
+}

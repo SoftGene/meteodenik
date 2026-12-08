@@ -31,7 +31,7 @@ fun SeznamMestObsah(
             LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
         }
 
-        if (uiState.chyba != null) {
+        if (uiState.duvodSelhani != null) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -40,7 +40,7 @@ fun SeznamMestObsah(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = chybovyText(uiState.chyba),
+                    text = chybovyText(uiState.duvodSelhani),
                     color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.weight(1f)
                 )

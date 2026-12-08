@@ -16,6 +16,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MeteoDenik"
         android:localeConfig="@xml/locale_config"
+        android:name=".MeteoAplikace"
         tools:targetApi="33">
         <activity
             android:name=".MainActivity"
