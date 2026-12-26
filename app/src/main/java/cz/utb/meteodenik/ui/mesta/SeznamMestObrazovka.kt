@@ -11,13 +11,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import cz.utb.meteodenik.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SeznamMestObrazovka(
-    viewModel: MestaViewModel = viewModel(),
+    viewModel: MestaViewModel = hiltViewModel(),
     onMestoKliknuto: (Int) -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
